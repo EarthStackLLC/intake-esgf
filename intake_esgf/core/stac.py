@@ -15,6 +15,7 @@ from pystac_client.stac_api_io import StacApiIO
 import intake_esgf
 import intake_esgf.base as base
 import intake_esgf.logging
+from intake_esgf.core import virtual
 from intake_esgf.exceptions import NoSearchResults
 from intake_esgf.projects import projects
 
@@ -293,8 +294,8 @@ class STACESGFIndex:
             item = self.cache[dataset_id]
             files_added = []
             for _, asset in item["assets"].items():
-                # Handling others later
-                if asset["protocol"] != "https":
+                # Handling others later; virtual assets are dataset level
+                if asset.get("protocol") != "https" or virtual.is_dataset_level(asset):
                     continue
 
                 # Load or initialize the file info
@@ -321,16 +322,19 @@ class STACESGFIndex:
             # assets, which does not map well to our file-centric design. Here
             # we will replicate information for each file to play well with the
             # rest of our logic and then will collapse back later.
+            icechunk_links = virtual.register_icechunk(item)
+            for path in files_added if icechunk_links else []:
+                infos[str(path)].setdefault("Icechunk", []).extend(icechunk_links)
             for _, asset in item["assets"].items():
                 # Add the same kerchunk handle to each file in this dataset
-                if asset["protocol"] == "kerchunk":
+                if virtual.is_kerchunk(asset):
                     for path in files_added:
                         if "Kerchunk" not in infos[str(path)]:
                             infos[str(path)]["Kerchunk"] = []
                         infos[str(path)]["Kerchunk"] += [str(asset["href"])]
 
                 # Transform the globus link to the old style that will add assets to a transfer
-                if asset["protocol"] == "globus":
+                if asset.get("protocol") == "globus":
                     base = _globus_new_to_old(asset["href"])
                     for path in files_added:
                         if "Globus" not in infos[str(path)]:
