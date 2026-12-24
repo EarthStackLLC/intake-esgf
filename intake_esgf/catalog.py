@@ -18,7 +18,7 @@ from rich.progress import track
 
 import intake_esgf
 import intake_esgf.base as base
-from intake_esgf.core import GlobusESGFIndex, SolrESGFIndex, STACESGFIndex
+from intake_esgf.core import GlobusESGFIndex, SolrESGFIndex, STACESGFIndex, virtual
 from intake_esgf.core.globus import (
     create_globus_transfer,
     monitor_globus_transfer,
@@ -1047,6 +1047,11 @@ def _simplify_stream_links(
                 f"Dataset {key} has streaming information but no links were found."
             )
             continue
+        # Icechunk
+        icechunk_links = [link for link in links if link in virtual.ICECHUNK_ASSETS]
+        if icechunk_links:
+            dsd[key] = [icechunk_links[0]]
+            continue
         # OPENDAP
         opendap_links = [link.endswith(".nc") for link in links]
         if opendap_links and all(opendap_links):
@@ -1082,6 +1087,11 @@ def _init_dataset(files: list[str | Path], **open_kwargs: Any) -> xr.Dataset:
     ----
     This is part 2 of a hack that will be factored out.
     """
+    # Icechunk
+    if len(files) == 1 and str(files[0]) in virtual.ICECHUNK_ASSETS:
+        ds = virtual.open_icechunk(str(files[0]))
+        ds.attrs["streaming_link"] = str(files[0])
+        return ds
     # files or OPENDAP
     opendap_or_files = [str(link).endswith("nc") for link in files]
     if opendap_or_files and all(opendap_or_files):

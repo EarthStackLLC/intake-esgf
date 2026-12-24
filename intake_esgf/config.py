@@ -3,7 +3,7 @@
 import contextlib
 import copy
 from pathlib import Path
-from typing import Any, Literal, get_args
+from typing import Any, Literal
 
 import requests_cache
 import yaml
@@ -12,7 +12,7 @@ import intake_esgf
 import intake_esgf.logging
 
 # Supported methods and their default order of preference
-StreamMethod = Literal["Kerchunk", "CFA", "OPENDAP"]
+StreamMethod = Literal["Kerchunk", "CFA", "OPENDAP", "Icechunk"]
 
 defaults = {
     "stac_indices": {
@@ -64,7 +64,8 @@ defaults = {
     ),
     "default_project": "CMIP7",
     "prefer_streaming": False,
-    "streaming_preference": list(get_args(StreamMethod)),
+    # Icechunk needs the optional icechunk package, so it is opt-in
+    "streaming_preference": ["Kerchunk", "CFA", "OPENDAP"],
 }
 
 

@@ -1,0 +1,186 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://esgf.github.io/stac-transaction-api/cmip7/v2.5.9/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/icechunk/v0.1.0/schema.json"
+  ],
+  "id": "MIP-DRS7.CMIP7.CMIP.EC-Earth-Consortium.EC-Earth3-ESM-1-1.esm-hist.r4i1p1f1.glb.mon.thetao.tavg-ol-hxy-sea.g102.v20260713",
+  "collection": "CMIP7",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -180.0,
+          -78.57994842529297
+        ],
+        [
+          180.0,
+          -78.57994842529297
+        ],
+        [
+          180.0,
+          89.94174194335938
+        ],
+        [
+          -180.0,
+          89.94174194335938
+        ],
+        [
+          -180.0,
+          -78.57994842529297
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -180.0,
+    -78.57994842529297,
+    180.0,
+    89.94174194335938
+  ],
+  "properties": {
+    "title": "MIP-DRS7.CMIP7.CMIP.EC-Earth-Consortium.EC-Earth3-ESM-1-1.esm-hist.r4i1p1f1.glb.mon.thetao.tavg-ol-hxy-sea.g102",
+    "datetime": null,
+    "created": "2026-10-06T09:08:26.626368Z",
+    "updated": "2026-10-06T09:08:26.637248Z",
+    "start_datetime": "1850-01-01T00:00:00Z",
+    "end_datetime": "2022-01-01T00:00:00Z",
+    "size": 28891133586,
+    "retracted": false,
+    "access": [
+      "HTTPServer"
+    ],
+    "latest": true,
+    "version": "20260713",
+    "project": "CMIP7",
+    "cmip7:activity_id": "CMIP",
+    "cmip7:area_label": "sea",
+    "cmip7:region": "glb",
+    "cmip7:variable_cf_standard_name": "sea_water_potential_temperature",
+    "cmip7:data_specs_version": "MIP-DS7.1.0.0",
+    "cmip7:drs_specs": "MIP-DRS7",
+    "cmip7:experiment_id": "esm-hist",
+    "cmip7:frequency": "mon",
+    "cmip7:grid_label": "g102",
+    "cmip7:institution_id": "EC-Earth-Consortium",
+    "cmip7:nominal_resolution": "100 km",
+    "cmip7:product": "model-output",
+    "cmip7:realm": [
+      "ocean"
+    ],
+    "cmip7:source_id": "EC-Earth3-ESM-1-1",
+    "cmip7:variable_id": "thetao",
+    "cmip7:variable_long_name": "Sea Water Potential Temperature",
+    "cmip7:variable_units": "degC",
+    "cmip7:variant_label": "r4i1p1f1",
+    "cmip7:variable_branding_suffix": "tavg-ol-hxy-sea",
+    "cmip7:Conventions": [
+      "CF-1.12"
+    ],
+    "cmip7:license_id": "CC-BY-4.0",
+    "cmip7:mip_era": "CMIP7",
+    "cmip7:variable_branded_name": "thetao_tavg-ol-hxy-sea",
+    "cmip7:temporal_label": "tavg",
+    "cmip7:vertical_label": "ol",
+    "cmip7:forcing_index": "f1",
+    "cmip7:initialization_index": "i1",
+    "cmip7:realization_index": "r4",
+    "cmip7:physics_index": "p1",
+    "cmip7:pid": "hdl:21.14107/ca6dffc1-36c7-37e6-9845-00c171caffe1",
+    "cmip7:parent_activity_id": "CMIP",
+    "cmip7:parent_experiment_id": "esm-piControl",
+    "cmip7:parent_mip_era": "CMIP7",
+    "cmip7:parent_source_id": "EC-Earth3-ESM-1-1",
+    "cmip7:parent_time_units": "days since 1850-01-01",
+    "cmip7:parent_variant_label": "r3i1p1f1",
+    "cmip7:horizontal_label": "hxy"
+  },
+  "links": [
+    {
+      "rel": "self",
+      "type": "application/geo+json",
+      "href": "https://discovery.east.esgf.io/collections/CMIP7/items/MIP-DRS7.CMIP7.CMIP.EC-Earth-Consortium.EC-Earth3-ESM-1-1.esm-hist.r4i1p1f1.glb.mon.thetao.tavg-ol-hxy-sea.g102.v20260713"
+    },
+    {
+      "rel": "parent",
+      "type": "application/json",
+      "href": "https://discovery.east.esgf.io/collections/CMIP7"
+    },
+    {
+      "rel": "collection",
+      "type": "application/json",
+      "href": "https://discovery.east.esgf.io/collections/CMIP7"
+    },
+    {
+      "rel": "root",
+      "type": "application/json",
+      "href": "https://discovery.east.esgf.io/"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://cmip7-citations.ceda.ac.uk/citation/CMIP7.CMIP.EC-Earth-Consortium.EC-Earth3-ESM-1-1.esm-hist?httpAccept=application/json",
+      "type": "application/json"
+    }
+  ],
+  "assets": {
+    "thetao_tavg-ol-hxy-sea_mon_glb_g102_EC-Earth3-ESM-1-1_esm-hist_r4i1p1f1_185001-185412.nc": {
+      "href": "https://bscesgfng01.bsc.es/thredds/fileServer/esg_dataroot/abbd/original_files/cmip7files-rebundled/MIP-DRS7/CMIP7/CMIP/EC-Earth-Consortium/EC-Earth3-ESM-1-1/esm-hist/r4i1p1f1/glb/mon/thetao/tavg-ol-hxy-sea/g102/v20260713/thetao_tavg-ol-hxy-sea_mon_glb_g102_EC-Earth3-ESM-1-1_esm-hist_r4i1p1f1_185001-185412.nc",
+      "type": "application/netcdf",
+      "description": "HTTPServer Link",
+      "roles": [
+        "data"
+      ],
+      "alternate:name": "bscesgfng01.bsc.es",
+      "file:size": 840114611,
+      "file:checksum": "122074934aaee5c90c7ec927d0a875d64e25082756066cf600d1612d637180224186",
+      "cmip7:tracking_id": "hdl:21.14107/05749818-e8de-4194-b77e-fb6ebc278136",
+      "created": "2026-09-28T10:13:39Z",
+      "updated": "2026-09-28T10:13:39Z",
+      "protocol": "https",
+      "file:local_path": "MIP-DRS7/CMIP7/CMIP/EC-Earth-Consortium/EC-Earth3-ESM-1-1/esm-hist/r4i1p1f1/glb/mon/thetao/tavg-ol-hxy-sea/g102/v20260713/thetao_tavg-ol-hxy-sea_mon_glb_g102_EC-Earth3-ESM-1-1_esm-hist_r4i1p1f1_185001-185412.nc"
+    },
+    "thetao_tavg-ol-hxy-sea_mon_glb_g102_EC-Earth3-ESM-1-1_esm-hist_r4i1p1f1_185501-185912.nc": {
+      "href": "https://bscesgfng01.bsc.es/thredds/fileServer/esg_dataroot/abbd/original_files/cmip7files-rebundled/MIP-DRS7/CMIP7/CMIP/EC-Earth-Consortium/EC-Earth3-ESM-1-1/esm-hist/r4i1p1f1/glb/mon/thetao/tavg-ol-hxy-sea/g102/v20260713/thetao_tavg-ol-hxy-sea_mon_glb_g102_EC-Earth3-ESM-1-1_esm-hist_r4i1p1f1_185501-185912.nc",
+      "type": "application/netcdf",
+      "description": "HTTPServer Link",
+      "roles": [
+        "data"
+      ],
+      "alternate:name": "bscesgfng01.bsc.es",
+      "file:size": 839875777,
+      "file:checksum": "1220e4cec32d33abd5a425437859de7fafc48ae0214259805aa7a0eac19ad69a3c87",
+      "cmip7:tracking_id": "hdl:21.14107/6d82ad99-e039-45b9-bf2d-eb505c452630",
+      "created": "2026-09-28T10:13:39Z",
+      "updated": "2026-09-28T10:13:39Z",
+      "protocol": "https",
+      "file:local_path": "MIP-DRS7/CMIP7/CMIP/EC-Earth-Consortium/EC-Earth3-ESM-1-1/esm-hist/r4i1p1f1/glb/mon/thetao/tavg-ol-hxy-sea/g102/v20260713/thetao_tavg-ol-hxy-sea_mon_glb_g102_EC-Earth3-ESM-1-1_esm-hist_r4i1p1f1_185501-185912.nc"
+    },
+    "icechunk": {
+      "href": "https://nyu1.osn.mghpcc.org/leap-pangeo-pipeline/cmip7-virtualization/icechunk-v2/MIP-DRS7.CMIP7.CMIP.EC-Earth-Consortium.EC-Earth3-ESM-1-1.esm-hist.r4i1p1f1.glb.mon.thetao.tavg-ol-hxy-sea.g102.v20260713",
+      "type": "application/vnd.icechunk",
+      "description": "Transactional tensor storage engine for cloud-native dataset.",
+      "roles": [
+        "data",
+        "virtual"
+      ],
+      "alternate:name": "nyu1.osn.mghpcc.org",
+      "protocol": "https",
+      "created": "2026-10-29T23:52:19Z",
+      "updated": "2026-10-29T23:52:19Z",
+      "icechunk:snapshot_id": "XGKMRNWWMKM95GGHRB5G",
+      "icechunk:virtual_chunk_containers": [
+        {
+          "url_prefix": "https://bscesgfng01.bsc.es/",
+          "credentials": {
+            "type": "http",
+            "anonymous": true
+          }
+        }
+      ]
+    }
+  }
+}
